@@ -42,7 +42,7 @@ console.log("filteredLinks1", filteredLinks1);
 
 // example 3 =>
 // toLowerCase() converts a string to all lowercase letters so comparison becomes case-insensitive.
-// includes() checks if a string contains a specific word or character and returns true or false.
+//  includes() checks if a string contains a specific word or character and returns true or false.
 
 import { useState } from "react";
 
@@ -55,41 +55,55 @@ function App() {
 
   const [search, setSearch] = useState("");
   const [show, setShow] = useState(false);
+  const [newShow, setNewShow] = useState(false);
 
   const filteredData = data.filter((item) =>
     item.value.toLowerCase().includes(search.toLowerCase()),
   );
   console.log(filteredData);
-  return (
-    <div style={{ width: "200px", position: "relative" }}>
-      <input
-        type="text"
-        placeholder="Search color..."
-        value={search}
-        onClick={() => setShow(true)}
-        onChange={(e) => {
-          setSearch(e.target.value);
-          setShow(true);
-        }}
-      />
 
-      {show && (
-        <div style={{ border: "1px solid #ccc", background: "#fff" }}>
-          {filteredData.map((item) => (
-            <div
-              key={item.id}
-              style={{ padding: "5px", cursor: "pointer" }}
-              onClick={() => {
-                setSearch(item.value);
-                setShow(false);
-              }}
-            >
-              {item.value}
+  return (
+    <>
+      <div>
+        {newShow ? (
+          <h4 style={{ color: "red" }}>Hello Color</h4>
+        ) : (
+          <h4 style={{ color: "green" }}>Search Color</h4>
+        )}
+        <button type="button" onClick={() => setNewShow(!newShow)}>
+          click.!
+        </button>
+        <div style={{ width: "200px", position: "relative" }}>
+          <input
+            type="text"
+            placeholder="Search color..."
+            value={search}
+            onClick={() => setShow(true)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setShow(true);
+            }}
+          />
+
+          {show && (
+            <div style={{ border: "1px solid #ccc", background: "#fff" }}>
+              {filteredData.map((item) => (
+                <div
+                  key={item.id}
+                  style={{ padding: "5px", cursor: "pointer" }}
+                  onClick={() => {
+                    setSearch(item.value);
+                    setShow(false);
+                  }}
+                >
+                  {item.value}
+                </div>
+              ))}
             </div>
-          ))}
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </>
   );
 }
 
