@@ -110,10 +110,11 @@ const filteredData = d.filter((item) =>
 console.log(filteredData);
 
 // example 5 =>
-const vv = 'reddit'
-const cc = 'R'
-console.log(vv.toLowerCase().includes(cc.toLowerCase()))
+const vv = "reddit";
+const cc = "R";
+console.log(vv.toLowerCase().includes(cc.toLowerCase()));
 
-const vvv = 'rEDdit'
-const ccc = 'reDDiT'
-console.log(vvv.toLowerCase().includes(ccc.toLowerCase()))
+const vvv = "rEDdit";
+const ccc = "reDDiT";
+console.log(vvv.toLowerCase().includes(ccc.toLowerCase()));
+console.log(vvv.toLowerCase() === ccc.toLowerCase() ? vvv : "");
